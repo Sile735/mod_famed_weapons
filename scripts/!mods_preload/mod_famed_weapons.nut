@@ -1,4 +1,4 @@
-// Famed Heavy Throwing Weapons - preload / registration
+// Famed Weapons - preload / registration (called Famed Heavy Throwing Weapons up to 0.6.2)
 // Adds famed versions of weapons that the base game has no famed version of:
 // - Famed Heavy Javelins and Famed Heavy Throwing Axes (scripts/items/weapons/named/named_heavy_*.nut), barbarian
 //   weapons: found in barbarian camps (more often than any other famed weapon there) and, rarely, in the famed stock of
@@ -21,12 +21,15 @@
 //   champions, each as often as each of the game's four
 // - Famed Great Khopesh (named_rf_great_khopesh.nut), with Reforged only: the Necrosavant Lord's great cleaver, carried
 //   by Necrosavant Lord champions (in place of the famed Crypt Cleaver Reforged gives them) and found in vampire covens
+// - Winged Flail, a new plain weapon with its famed version: its own file, famed_weapons/winged_flail.nut (a mod of its
+//   own up to Winged Flail 0.1.5)
+// Saves find these weapons by their script path, so the files under scripts/items must keep their names.
 // Needs only Modern Hooks; works with or without MSU, Modular Vanilla and Reforged.
 
-::FamedThrowing <- {
-	ID = "mod_famed_heavy_throwing_weapons",
-	Name = "Famed Heavy Throwing Weapons",
-	Version = "0.6.2",
+::FamedWeapons <- {
+	ID = "mod_famed_weapons",
+	Name = "Famed Weapons",
+	Version = "0.7.0",
 
 	HeavyJavelins = "weapons/named/named_heavy_javelin",
 	HeavyThrowingAxes = "weapons/named/named_heavy_throwing_axe",
@@ -120,11 +123,13 @@
 	]
 };
 
-::FamedThrowing.HooksMod <- ::Hooks.register(::FamedThrowing.ID, ::FamedThrowing.Version, ::FamedThrowing.Name);
+::FamedWeapons.HooksMod <- ::Hooks.register(::FamedWeapons.ID, ::FamedWeapons.Version, ::FamedWeapons.Name);
+// The two mods this one replaces: with one of them still installed, everything would be added twice
+::FamedWeapons.HooksMod.conflictWith(["mod_famed_heavy_throwing_weapons", "mod_winged_flail"]);
 
 // Gives a location its own famed weapon list with _entry added _times times. The list is a copy: barbarian locations
 // share one list object (::Const.Items.NamedBarbarianWeapons), which must stay unchanged for everyone else using it.
-::FamedThrowing.addToLocationList <- function( _location, _entries, _times )
+::FamedWeapons.addToLocationList <- function( _location, _entries, _times )
 {
 	local list = _location.m.NamedWeaponsList == null ? [] : clone _location.m.NamedWeaponsList;
 	foreach (entry in _entries)
@@ -138,7 +143,7 @@
 // Load after MSU and Reforged when they are installed (ignored when they are not)
 // (and after Background Bonuses, which notes a famed weapon's values before its famed roll: the extra ammo below is part
 // of the bundle's own numbers, not of that roll)
-::FamedThrowing.HooksMod.queue([">mod_msu", ">mod_reforged", ">backgroundBonuses"], function() {
+::FamedWeapons.HooksMod.queue([">mod_msu", ">mod_reforged", ">backgroundBonuses"], function() {
 
 	// ------------------------------------------------------------ extra ammo on every famed throwing weapon
 
@@ -148,12 +153,12 @@
 	// top of it. Famed throwing weapons already in a campaign keep the ammo they were made with.
 	// Throwing weapons are told apart by their categories text ("Throwing Weapon, One-Handed"), which every throwing
 	// weapon sets itself; anything with ammo but no such category (e.g. a firelance) is left alone.
-	::FamedThrowing.HooksMod.hook("scripts/items/weapons/named/named_weapon", function(q) {
+	::FamedWeapons.HooksMod.hook("scripts/items/weapons/named/named_weapon", function(q) {
 		q.randomizeValues = @(__original) function()
 		{
 			if (this.m.AmmoMax > 0 && this.m.Categories.find("Throwing") != null)
 			{
-				this.m.AmmoMax += ::FamedThrowing.FamedExtraAmmo;
+				this.m.AmmoMax += ::FamedWeapons.FamedExtraAmmo;
 				this.m.Ammo = this.m.AmmoMax;
 			}
 			return __original();
@@ -162,33 +167,33 @@
 
 	// ------------------------------------------------------------ camps
 
-	local barbarianLocations = clone ::FamedThrowing.BarbarianLocations;
-	local goblinLocations = clone ::FamedThrowing.GoblinLocations;
-	if (::Hooks.hasMod(::FamedThrowing.CampsAndArtifactsID))
+	local barbarianLocations = clone ::FamedWeapons.BarbarianLocations;
+	local goblinLocations = clone ::FamedWeapons.GoblinLocations;
+	if (::Hooks.hasMod(::FamedWeapons.CampsAndArtifactsID))
 	{
-		barbarianLocations.push(::FamedThrowing.CampsAndArtifactsBarbarian);
-		goblinLocations.push(::FamedThrowing.CampsAndArtifactsGoblin);
+		barbarianLocations.push(::FamedWeapons.CampsAndArtifactsBarbarian);
+		goblinLocations.push(::FamedWeapons.CampsAndArtifactsGoblin);
 	}
 
 	foreach (script in barbarianLocations)
 	{
-		::FamedThrowing.HooksMod.hook(script, function(q) {
+		::FamedWeapons.HooksMod.hook(script, function(q) {
 			q.create = @(__original) function()
 			{
 				__original();
-				::FamedThrowing.addToLocationList(this, [::FamedThrowing.HeavyJavelins, ::FamedThrowing.HeavyThrowingAxes], ::FamedThrowing.BarbarianCampWeight);
+				::FamedWeapons.addToLocationList(this, [::FamedWeapons.HeavyJavelins, ::FamedWeapons.HeavyThrowingAxes], ::FamedWeapons.BarbarianCampWeight);
 			}
 		});
 	}
 
 	foreach (script in goblinLocations)
 	{
-		::FamedThrowing.HooksMod.hook(script, function(q) {
+		::FamedWeapons.HooksMod.hook(script, function(q) {
 			q.create = @(__original) function()
 			{
 				__original();
-				::FamedThrowing.addToLocationList(this, [::FamedThrowing.Bolas], ::FamedThrowing.GoblinCampWeight);
-				::FamedThrowing.addToLocationList(this, [::FamedThrowing.Impaler], ::FamedThrowing.ImpalerCampWeight);
+				::FamedWeapons.addToLocationList(this, [::FamedWeapons.Bolas], ::FamedWeapons.GoblinCampWeight);
+				::FamedWeapons.addToLocationList(this, [::FamedWeapons.Impaler], ::FamedWeapons.ImpalerCampWeight);
 			}
 		});
 	}
@@ -196,9 +201,9 @@
 	// ------------------------------------------------------------ famed orc two-handers
 
 	local hasReforged = ::Hooks.hasMod("mod_reforged");
-	local orcTwoHanders = [::FamedThrowing.OrcAxe2H, ::FamedThrowing.OrcFlail2H];
+	local orcTwoHanders = [::FamedWeapons.OrcAxe2H, ::FamedWeapons.OrcFlail2H];
 	if (hasReforged)
-		orcTwoHanders.push(::FamedThrowing.OrcMace2H);
+		orcTwoHanders.push(::FamedWeapons.OrcMace2H);
 
 	// Orc camps, caves, fortresses, hideouts, ruins and settlements all roll their famed weapon from this one list (with
 	// the famed orc axe and cleaver once each), so each famed two-hander joins it once, like them.
@@ -210,18 +215,18 @@
 		for (local i = 0; i < _times; i++)
 			warlordPool.push(_entry);
 	};
-	addToPool(::FamedThrowing.OrcAxe2H, ::FamedThrowing.WarlordTwoHandedWeights.Axe);
-	addToPool(::FamedThrowing.OrcFlail2H, ::FamedThrowing.WarlordTwoHandedWeights.Flail);
+	addToPool(::FamedWeapons.OrcAxe2H, ::FamedWeapons.WarlordTwoHandedWeights.Axe);
+	addToPool(::FamedWeapons.OrcFlail2H, ::FamedWeapons.WarlordTwoHandedWeights.Flail);
 	if (hasReforged)
-		addToPool(::FamedThrowing.OrcMace2H, ::FamedThrowing.WarlordTwoHandedWeights.Mace);
+		addToPool(::FamedWeapons.OrcMace2H, ::FamedWeapons.WarlordTwoHandedWeights.Mace);
 
 	// A warlord champion that got a famed one-hander (makeMiniboss, before assignRandomEquipment) sometimes trades it for
 	// a famed two-hander. One with a famed shield keeps it, as in the game.
-	::FamedThrowing.HooksMod.hook("scripts/entity/tactical/enemies/orc_warlord", function(q) {
+	::FamedWeapons.HooksMod.hook("scripts/entity/tactical/enemies/orc_warlord", function(q) {
 		q.makeMiniboss = @(__original) function()
 		{
 			local ret = __original();
-			if (!ret || ::Math.rand(1, 100) > ::FamedThrowing.WarlordTwoHandedChance)
+			if (!ret || ::Math.rand(1, 100) > ::FamedWeapons.WarlordTwoHandedChance)
 				return ret;
 
 			local weapon = this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand);
@@ -240,29 +245,29 @@
 
 	// Nomad and gladiator champions pick from the famed southern melee list (nomad leaders are the nomads who carry
 	// the plain heavy southern mace); the southern list is also every southern famed weapon
-	::Const.Items.NamedSouthernMeleeWeapons.push(::FamedThrowing.SouthernMace);
-	::Const.Items.NamedSouthernWeapons.push(::FamedThrowing.SouthernMace);
+	::Const.Items.NamedSouthernMeleeWeapons.push(::FamedWeapons.SouthernMace);
+	::Const.Items.NamedSouthernWeapons.push(::FamedWeapons.SouthernMace);
 
-	local nomadLocations = clone ::FamedThrowing.NomadLocations;
-	if (::Hooks.hasMod(::FamedThrowing.CampsAndArtifactsID))
-		nomadLocations.push(::FamedThrowing.CampsAndArtifactsNomad);
+	local nomadLocations = clone ::FamedWeapons.NomadLocations;
+	if (::Hooks.hasMod(::FamedWeapons.CampsAndArtifactsID))
+		nomadLocations.push(::FamedWeapons.CampsAndArtifactsNomad);
 	foreach (script in nomadLocations)
 	{
-		::FamedThrowing.HooksMod.hook(script, function(q) {
+		::FamedWeapons.HooksMod.hook(script, function(q) {
 			q.create = @(__original) function()
 			{
 				__original();
-				::FamedThrowing.addToLocationList(this, [::FamedThrowing.SouthernMace], ::FamedThrowing.NomadCampWeight);
+				::FamedWeapons.addToLocationList(this, [::FamedWeapons.SouthernMace], ::FamedWeapons.NomadCampWeight);
 			}
 		});
 	}
 
 	// The share: a Famed Winged Mace about to be handed out becomes a Famed Heavy Southern Mace with this chance
-	local southernShare = @() ::Math.rand(1, 100) <= ::FamedThrowing.SouthernMaceShare;
+	local southernShare = @() ::Math.rand(1, 100) <= ::FamedWeapons.SouthernMaceShare;
 	local isWingedMace = @( _item ) _item != null && _item.getID() == "weapon.named_mace";
 
 	// Location loot: rolled once when the location appears (location.onSpawned)
-	::FamedThrowing.HooksMod.hook("scripts/entity/world/location", function(q) {
+	::FamedWeapons.HooksMod.hook("scripts/entity/world/location", function(q) {
 		q.onSpawned = @(__original) function()
 		{
 			__original();
@@ -273,14 +278,14 @@
 				if (isWingedMace(item) && southernShare())
 				{
 					this.m.Loot.remove(item);
-					this.m.Loot.add(::new("scripts/items/" + ::FamedThrowing.SouthernMace));
+					this.m.Loot.add(::new("scripts/items/" + ::FamedWeapons.SouthernMace));
 				}
 			}
 		}
 	});
 
 	// Champions: famed weapons are handed out by makeMiniboss, then assignRandomEquipment (both in setupEntity)
-	::FamedThrowing.HooksMod.hook("scripts/entity/tactical/tactical_entity_manager", function(q) {
+	::FamedWeapons.HooksMod.hook("scripts/entity/tactical/tactical_entity_manager", function(q) {
 		q.setupEntity = @(__original) function( _e, _t )
 		{
 			local ret = __original(_e, _t);
@@ -291,21 +296,21 @@
 			if (isWingedMace(weapon) && southernShare())
 			{
 				items.unequip(weapon);
-				items.equip(::new("scripts/items/" + ::FamedThrowing.SouthernMace));
+				items.equip(::new("scripts/items/" + ::FamedWeapons.SouthernMace));
 			}
 			return ret;
 		}
 	});
 
 	// Arena: the tournament's prize is rolled from the general famed lists when the contract starts
-	::FamedThrowing.HooksMod.hook("scripts/contracts/contracts/arena_tournament_contract", function(q) {
+	::FamedWeapons.HooksMod.hook("scripts/contracts/contracts/arena_tournament_contract", function(q) {
 		q.start = @(__original) function()
 		{
 			__original();
-			local winged = ::new("scripts/items/" + ::FamedThrowing.WingedMace);
+			local winged = ::new("scripts/items/" + ::FamedWeapons.WingedMace);
 			if (this.m.Flags.get("PrizeScript") != winged.ClassNameHash || !southernShare())
 				return;
-			local prize = ::new("scripts/items/" + ::FamedThrowing.SouthernMace);
+			local prize = ::new("scripts/items/" + ::FamedWeapons.SouthernMace);
 			this.m.Flags.set("PrizeName", prize.createRandomName());
 			this.m.Flags.set("PrizeScript", prize.ClassNameHash);
 		}
@@ -313,15 +318,15 @@
 
 	// Southern weaponsmiths: their famed stock rolls each famed melee weapon (30% each) and passes the list through
 	// the settlement before filling the shelves; a southern smith's Famed Winged Mace is shared the same way
-	::FamedThrowing.HooksMod.hook("scripts/entity/world/settlement", function(q) {
+	::FamedWeapons.HooksMod.hook("scripts/entity/world/settlement", function(q) {
 		q.onUpdateShopList = @(__original) function( _id, _list )
 		{
 			if (_id == "building.weaponsmith_oriental")
 			{
 				foreach (entry in _list)
 				{
-					if (("S" in entry) && entry.S == ::FamedThrowing.WingedMace && southernShare())
-						entry.S = ::FamedThrowing.SouthernMace;
+					if (("S" in entry) && entry.S == ::FamedWeapons.WingedMace && southernShare())
+						entry.S = ::FamedWeapons.SouthernMace;
 				}
 			}
 			return __original(_id, _list);
@@ -332,7 +337,7 @@
 
 	// The fletcher's stock list (getDefaultShopList) ends with its famed roll: each famed ranged weapon at rarity 99 and
 	// twice the price, with a 30% chance. Northern fletchers also roll the famed heavy bundles, much more rarely.
-	::FamedThrowing.HooksMod.hook("scripts/entity/world/settlements/buildings/fletcher_building", function(q) {
+	::FamedWeapons.HooksMod.hook("scripts/entity/world/settlements/buildings/fletcher_building", function(q) {
 		q.getDefaultShopList = @(__original) function()
 		{
 			local list = __original();
@@ -340,9 +345,9 @@
 			if (settlement == null || settlement.isSouthern())
 				return list;
 
-			foreach (famed in [::FamedThrowing.HeavyJavelins, ::FamedThrowing.HeavyThrowingAxes])
+			foreach (famed in [::FamedWeapons.HeavyJavelins, ::FamedWeapons.HeavyThrowingAxes])
 			{
-				if (::Math.rand(1, 100) <= ::FamedThrowing.FletcherChance)
+				if (::Math.rand(1, 100) <= ::FamedWeapons.FletcherChance)
 					list.push({ R = 99, P = 2.0, S = famed });
 			}
 			return list;
@@ -355,7 +360,7 @@
 	// Artifacts' Damned City) takes it as its famed weapon list, and an Honor Guard champion (also Reforged's elite one)
 	// picks its famed weapon from it. They hold the list itself, not a copy, so adding to it here reaches them all.
 	// (Only Honor Guards become champions among the ancient dead; the others who carry ancient swords never do.)
-	foreach (entry in [::FamedThrowing.Rhomphaia, ::FamedThrowing.AncientSword])
+	foreach (entry in [::FamedWeapons.Rhomphaia, ::FamedWeapons.AncientSword])
 	{
 		if (::Const.Items.NamedUndeadWeapons.find(entry) == null)
 			::Const.Items.NamedUndeadWeapons.push(entry);
@@ -367,23 +372,23 @@
 	if (::Hooks.hasMod("mod_reforged"))
 	{
 		// Vampire covens: their famed weapon list is the shared undead one, so it gets its own copy with the khopesh
-		::FamedThrowing.HooksMod.hook("scripts/entity/world/locations/undead_vampire_coven_location", function(q) {
+		::FamedWeapons.HooksMod.hook("scripts/entity/world/locations/undead_vampire_coven_location", function(q) {
 			q.create = @(__original) function()
 			{
 				__original();
-				::FamedThrowing.addToLocationList(this, [::FamedThrowing.GreatKhopesh], ::FamedThrowing.CovenKhopeshWeight);
+				::FamedWeapons.addToLocationList(this, [::FamedWeapons.GreatKhopesh], ::FamedWeapons.CovenKhopeshWeight);
 			}
 		});
 
 		// Necrosavant Lord champions: Reforged arms them with a famed Crypt Cleaver; that is taken away and they carry
 		// their own weapon's famed version instead
-		::FamedThrowing.HooksMod.hook("scripts/entity/tactical/enemies/rf_vampire_lord", function(q) {
+		::FamedWeapons.HooksMod.hook("scripts/entity/tactical/enemies/rf_vampire_lord", function(q) {
 			q.makeMiniboss = @(__original) function()
 			{
 				if (!__original()) return false;
 				local old = this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand);
 				if (old != null) this.m.Items.unequip(old);
-				this.m.Items.equip(::new("scripts/items/" + ::FamedThrowing.GreatKhopesh));
+				this.m.Items.equip(::new("scripts/items/" + ::FamedWeapons.GreatKhopesh));
 				return true;
 			}
 		});
@@ -394,9 +399,9 @@
 	// The game never makes an Overseer a champion (its spawn entry has Variant 0, and goblin_leader has no makeMiniboss
 	// of its own). Give the entry the other goblin champions' chance, unless another mod already set one.
 	if ("GoblinOverseer" in ::Const.World.Spawn.Troops && ::Const.World.Spawn.Troops.GoblinOverseer.Variant == 0)
-		::Const.World.Spawn.Troops.GoblinOverseer.Variant = ::FamedThrowing.OverseerChampionChance;
+		::Const.World.Spawn.Troops.GoblinOverseer.Variant = ::FamedWeapons.OverseerChampionChance;
 
-	::FamedThrowing.HooksMod.hook("scripts/entity/tactical/enemies/goblin_leader", function(q) {
+	::FamedWeapons.HooksMod.hook("scripts/entity/tactical/enemies/goblin_leader", function(q) {
 		// Champion: the champion marker and perks, like the other goblin champions
 		q.makeMiniboss = @(__original) function()
 		{
@@ -423,7 +428,7 @@
 				return;
 			if (main != null)
 				this.m.Items.unequip(main);
-			this.m.Items.equip(::new("scripts/items/" + ::FamedThrowing.Impaler));
+			this.m.Items.equip(::new("scripts/items/" + ::FamedWeapons.Impaler));
 		}
 	});
 
@@ -431,11 +436,11 @@
 
 	// A goblin fighter puts plain bolas in its bag unless it carries a spear (assignRandomEquipment, which runs after
 	// makeMiniboss gave a champion its famed weapon). A champion's bolas are sometimes famed.
-	::FamedThrowing.HooksMod.hook("scripts/entity/tactical/enemies/goblin_fighter", function(q) {
+	::FamedWeapons.HooksMod.hook("scripts/entity/tactical/enemies/goblin_fighter", function(q) {
 		q.assignRandomEquipment = @(__original) function()
 		{
 			__original();
-			if (!this.m.IsMiniboss || ::Math.rand(1, 100) > ::FamedThrowing.ChampionBolasChance)
+			if (!this.m.IsMiniboss || ::Math.rand(1, 100) > ::FamedWeapons.ChampionBolasChance)
 				return;
 
 			foreach (item in this.m.Items.getAllItemsAtSlot(::Const.ItemSlot.Bag))
@@ -443,10 +448,12 @@
 				if (item != null && item.getID() == "weapon.goblin_spiked_balls")
 				{
 					this.m.Items.removeFromBag(item);
-					this.m.Items.addToBag(::new("scripts/items/" + ::FamedThrowing.Bolas));
+					this.m.Items.addToBag(::new("scripts/items/" + ::FamedWeapons.Bolas));
 					break;
 				}
 			}
 		}
 	});
 });
+
+::include("famed_weapons/winged_flail.nut");

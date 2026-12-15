@@ -22,6 +22,7 @@ WEAPONS = {	# picture name -> large inventory pictures (folder/file prefix), loo
 	'famed_rhomphaia': 'melee/romphaia_01_named_0',
 	'famed_ancient_sword': 'melee/ancient_sword_01_named_0',
 	'famed_great_khopesh': 'melee/rf_great_khopesh_01_named_0',
+	'famed_winged_flail': 'melee/winged_flail_01_named_0',
 }
 
 os.makedirs(OUT, exist_ok=True)

@@ -1,8 +1,11 @@
-# Famed Heavy Throwing Weapons
+# Famed Weapons
 
-The northern tribes and the goblins throw famed weapons too. This mod adds famed versions of the three throwing weapons
-the base game never made famed: the **Bundle of Heavy Javelins**, the **Bundle of Heavy Throwing Axes** and the
-**Bundle of Spiked Bolas**.
+Famed versions of weapons the base game never made famed, for every corner of the world, plus one new weapon: the
+**Winged Flail**. (Up to 0.6.2 this mod was called *Famed Heavy Throwing Weapons*, and the Winged Flail was a mod of its
+own.)
+
+The northern tribes and the goblins throw famed weapons too: the **Bundle of Heavy Javelins**, the **Bundle of Heavy
+Throwing Axes** and the **Bundle of Spiked Bolas**.
 
 The orcs get theirs too: famed versions of their great two-handers, the **Man Splitter**, the **Berserk Chain** and
 (with Reforged) the **Skull Crusher**, carried by warlord champions and hoarded in orc camps like the famed orc axe and
@@ -16,6 +19,8 @@ carry it.
 And the ancient dead guard theirs: a famed **Rhomphaia**, the long curved blade of the old empire's honor guard, and a
 famed **Ancient Sword**, the short straight sword of its legions. With Reforged, the Necrosavant Lords keep a famed
 **Great Khopesh**.
+
+Northern weaponsmiths forge the new **Winged Flail**, plain and famed.
 
 ## The weapons
 
@@ -115,6 +120,30 @@ bronze, with a crescent guard and a cord-wrapped grip.
 
 ![Famed Great Khopesh](docs/images/famed_great_khopesh.png)
 
+### Winged Flail
+
+A new one-handed war flail: a worn wooden haft, a plain iron chain and a single winged iron head. It comes plain and famed.
+
+| | Winged Flail | Three-Headed Flail | Flail |
+|---|---|---|---|
+| Damage | 30-75 | 30-75 | 25-55 |
+| Armor damage | 100% | 100% | 100% |
+| Ignores armor | 30% | 30% | 30% |
+| Durability | 60 | 60 | 72 |
+| Weight | 10 | 10 | 8 |
+| Value | 1500 | 1500 | 1300 |
+| Skills | **Flail**, **Lash** | Cascade, Hail | Flail, Lash |
+
+It hits as hard as the Three-Headed Flail, but with one head: each attack is a single strike, like the plain Flail. It
+ignores Shieldwall, can be gripped with both hands for more damage, and counts as a flail for Flail Mastery. With Reforged
+it has the Reach of a one-handed flail (4).
+
+The **Famed Winged Flail** has a famed name ("Death Knell", "Vespers", "Ser Konrad's Raven", ...), two random famed
+improvements and a value of 3400. Three looks: gilded (blued haft, golden wings), crimson (red leather grip, silver wings)
+and blackened (gunmetal steel with brass fittings, the chain with riveted leather links).
+
+![Famed Winged Flail](docs/images/famed_winged_flail.png)
+
 ## Where to find them
 
 - **Famed Heavy Javelins** and **Famed Heavy Throwing Axes**
@@ -151,6 +180,13 @@ bronze, with a crescent guard and a cord-wrapped grip.
 - **Famed Great Khopesh** (Reforged only)
   - Necrosavant Lord champions carry it, in place of the famed Crypt Cleaver Reforged gives them.
   - Vampire covens, among the famed weapons of the ancient dead kept there, twice as likely as each of the others.
+- **Winged Flail** (plain): a northern weapon, never sold in marketplaces or southern shops
+  - Northern weaponsmiths, wherever they sell the Three-Headed Flail, just as often and at the same price.
+  - Bandits and undead that fight with a Winged Mace sometimes carry it instead: bandit leaders and Fallen Heroes, and with
+    Reforged also Robber Barons.
+- **Famed Winged Flail**
+  - Wherever the base game's famed weapons turn up: champions, the loot of locations, rewards, and now and then a northern
+    weaponsmith. Southern weaponsmiths and gladiators never have one.
 
 Apart from these, they turn up nowhere else.
 
@@ -161,7 +197,11 @@ bundles take their numbers and their throw from the plain bundles, so changes ot
 Reach, the heavy throws cost 1 more fatigue) carry over to the famed ones. The same goes for the orc two-handers (Reforged: Reach 5, and a
 Berserk Chain dealing 60-110 damage).
 
-Safe to add to an existing savegame. Not safe to remove once one of these famed weapons exists in your campaign.
+Safe to add to an existing savegame. Not safe to remove once one of these weapons exists in your campaign.
+
+**Updating from Famed Heavy Throwing Weapons or Winged Flail:** remove both old zips
+(`mod_famed_heavy_throwing_weapons-*.zip` and `mod_winged_flail-*.zip`) from the `data` folder and put this mod's zip there.
+It replaces both, and the weapons in your campaign stay. The old mods cannot run next to this one.
 
 The famed orc two-handers, the Famed Heavy Southern Mace, the Famed Spiked Impaler, the Famed Rhomphaia, the Famed
 Ancient Sword and the Famed Great Khopesh are drawn from paintings by the mod's author, and so are the throwing
@@ -169,6 +209,11 @@ weapons' inventory pictures and the Famed Spiked Bolas in hand. The Famed Heavy 
 in hand are still placeholder art.
 
 ## Changelog
+
+### 0.7.0
+- Renamed to **Famed Weapons** (was Famed Heavy Throwing Weapons).
+- The **Winged Flail** mod (0.1.5) is now part of this one, unchanged: the plain and the famed Winged Flail.
+- Remove the old Famed Heavy Throwing Weapons and Winged Flail zips when you update; weapons in your campaign stay.
 
 ### 0.6.2
 - Famed Heavy Javelins and Famed Heavy Throwing Axes: repainted inventory pictures, same three looks each.
@@ -199,3 +244,11 @@ in hand are still placeholder art.
 
 ### 0.1.0
 - First version: Famed Heavy Javelins, Famed Heavy Throwing Axes and Famed Spiked Bolas, three looks each.
+
+### Winged Flail, before it joined this mod
+- 0.1.5: plain chain and head lit like the vanilla Flail's, bigger in hand
+- 0.1.4: lighter iron chain and head
+- 0.1.3: hand guard on the wooden haft
+- 0.1.2: northern only; carried by bandits and undead that can carry a Winged Mace
+- 0.1.1: worn wooden plain look; new blackened famed look
+- 0.1.0: first version

@@ -22,7 +22,7 @@ this.named_goblin_spiked_balls <- this.inherit("scripts/items/weapons/named/name
 			this.m.BaseItemScript = "scripts/items/weapons/greenskins/goblin_spiked_balls";
 
 		this.m.ID = "weapon.named_goblin_spiked_balls";
-		this.m.NameList = ::FamedThrowing.BolasNames;
+		this.m.NameList = ::FamedWeapons.BolasNames;
 		this.m.PrefixList = ::Const.Strings.GoblinWeaponPrefix;	// named like the other famed goblin weapons
 		this.m.UseRandomName = false;
 		this.m.Description = "Spiked bolas of goblin make: crude to look at, but cunningly weighted to tangle around a target and break whatever they strike.";
