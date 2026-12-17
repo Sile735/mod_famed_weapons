@@ -11,6 +11,7 @@
 // - Famed Man Splitter, Famed Berserk Chain and (with Reforged) Famed Skull Crusher (named_orc_axe_2h.nut,
 //   named_orc_flail_2h.nut, named_rf_orc_mace_2h.nut), the orcs' two-handers: woven in like the game's own famed orc
 //   axe and cleaver, i.e. in the orc camps' famed weapon list, and in the hands of orc warlord champions
+//   Orc Berserkers can now be champions too, and carry the famed version of whichever weapon they came with
 // - Famed Heavy Southern Mace (named_heavy_southern_mace.nut): found in nomad camps, carried by nomad and gladiator
 //   champions (the game's famed southern weapon list), sold by southern weaponsmiths, and wherever the game hands out
 //   a Famed Winged Mace, half of those become a Famed Heavy Southern Mace instead, so the two share one drop rate
@@ -29,7 +30,7 @@
 ::FamedWeapons <- {
 	ID = "mod_famed_weapons",
 	Name = "Famed Weapons",
-	Version = "0.7.0",
+	Version = "0.8.0",
 
 	HeavyJavelins = "weapons/named/named_heavy_javelin",
 	HeavyThrowingAxes = "weapons/named/named_heavy_throwing_axe",
@@ -64,6 +65,18 @@
 	// two-hander with this chance, picked by the weights below.
 	WarlordTwoHandedChance = 50,
 	WarlordTwoHandedWeights = { Axe = 2, Flail = 1, Mace = 1 },	// Mace only with Reforged
+
+	// Chance (%) that an Orc Berserker spawns as a champion, as for Orc Warriors (their Variant in the spawn list); the
+	// game adds its usual champion bonuses (lairs, later days) on top.
+	BerserkerChampionChance = 1,
+	// The famed version of each weapon a berserker can carry, by the plain weapon's ID (the mace comes from Reforged)
+	BerserkerWeapons = {
+		["weapon.orc_axe"] = "weapons/named/named_orc_axe",
+		["weapon.orc_cleaver"] = "weapons/named/named_orc_cleaver",
+		["weapon.orc_axe_2h"] = "weapons/named/named_orc_axe_2h",
+		["weapon.orc_flail_2h"] = "weapons/named/named_orc_flail_2h",
+		["weapon.rf_orc_mace_2h"] = "weapons/named/named_rf_orc_mace_2h"
+	},
 
 	// Location loot: a location rolls a famed weapon from the general famed weapon list plus its own list counted twice
 	// (location.onSpawned). Each entry below is pushed this many times into the location's own list, so it ends up
@@ -238,6 +251,48 @@
 			this.m.Items.unequip(weapon);
 			this.m.Items.equip(::new("scripts/items/" + warlordPool[::Math.rand(0, warlordPool.len() - 1)]));
 			return ret;
+		}
+	});
+
+	// ------------------------------------------------------------ Orc Berserker champions
+
+	// The game never makes an Orc Berserker a champion (Variant 0, no names, no makeMiniboss of its own). Give its spawn
+	// entry the Orc Warriors' chance and names, unless another mod already set them.
+	if ("OrcBerserker" in ::Const.World.Spawn.Troops)
+	{
+		local berserker = ::Const.World.Spawn.Troops.OrcBerserker;
+		if (berserker.Variant == 0)
+			berserker.Variant = ::FamedWeapons.BerserkerChampionChance;
+		if (!("NameList" in berserker))
+			berserker.NameList <- ::Const.Strings.OrcWarlordNames;
+		if (!("TitleList" in berserker))
+			berserker.TitleList <- null;
+	}
+
+	::FamedWeapons.HooksMod.hook("scripts/entity/tactical/enemies/orc_berserker", function(q) {
+		// The champion bonuses are the game's own (champion_racial), the same percentages an Orc Warrior champion gets
+		q.makeMiniboss = @(__original) function()
+		{
+			if (!__original())
+				return false;
+			this.getSprite("miniboss").setBrush("bust_miniboss_greenskins");
+			// Reforged gives Orc Warrior champions Fearsome
+			if (hasReforged && !this.m.Skills.hasSkill("perk.fearsome"))
+				this.m.Skills.add(::new("scripts/skills/perks/perk_fearsome"));
+			return true;
+		}
+
+		// Runs after makeMiniboss: the berserker picks its weapon as always, then a champion's becomes the famed version
+		q.assignRandomEquipment = @(__original) function()
+		{
+			__original();
+			if (!this.m.IsMiniboss)
+				return;
+			local weapon = this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand);
+			if (weapon == null || !(weapon.getID() in ::FamedWeapons.BerserkerWeapons))
+				return;
+			this.m.Items.unequip(weapon);
+			this.m.Items.equip(::new("scripts/items/" + ::FamedWeapons.BerserkerWeapons[weapon.getID()]));
 		}
 	});
 

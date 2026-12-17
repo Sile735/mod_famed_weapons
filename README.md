@@ -158,6 +158,9 @@ and blackened (gunmetal steel with brass fittings, the chain with riveted leathe
     famed weapons kept there, each just as likely as those.
   - Orc warlord champions: half of them carry a famed weapon (the other half a famed shield), as in the base game; half
     of those now swing a famed two-hander instead of a famed axe or cleaver (Man Splitter twice as often as the others).
+  - Orc Berserker champions. In the base game a berserker is never a champion; now one can be, as rarely as an Orc
+    Warrior, with the same champion bonuses and names (and, with Reforged, the Fearsome perk). Each carries the famed version of the weapon it came with: axe,
+    cleaver, Man Splitter, Berserk Chain or (with Reforged) Skull Crusher.
 
 - **Famed Heavy Southern Mace**
   - Nomad camps, ruins, tents and tent cities: it becomes the nomads' own famed weapon, just as likely there as a famed
@@ -209,6 +212,10 @@ weapons' inventory pictures and the Famed Spiked Bolas in hand. The Famed Heavy 
 in hand are still placeholder art.
 
 ## Changelog
+
+### 0.8.0
+- Orc Berserkers can now be champions, as rarely as Orc Warriors and with the same bonuses and names (with Reforged, also
+  Fearsome). Each carries the famed version of its own weapon.
 
 ### 0.7.0
 - Renamed to **Famed Weapons** (was Famed Heavy Throwing Weapons).
