@@ -144,6 +144,13 @@ and blackened (gunmetal steel with brass fittings, the chain with riveted leathe
 
 ![Famed Winged Flail](docs/images/famed_winged_flail.png)
 
+### Artifact versions (with Camps and Artifacts only)
+
+With the **Camps and Artifacts** mod installed, every weapon above also has an **artifact** version, stronger than a famed
+one. It starts from the same numbers and has the same skills and looks, then gets that mod's own artifact roll: three
+improvements instead of two, each bigger, and thrown weapons always carry more ammunition. Its name comes from that mod's
+artifact names ("Durandal", "Vajra", "Mancarver", ...), and blue stars shine in the red famed glow of its icon.
+
 ## Where to find them
 
 - **Famed Heavy Javelins** and **Famed Heavy Throwing Axes**
@@ -191,6 +198,10 @@ and blackened (gunmetal steel with brass fittings, the chain with riveted leathe
   - Wherever the base game's famed weapons turn up: champions, the loot of locations, rewards, and now and then a northern
     weaponsmith. Southern weaponsmiths and gladiators never have one.
 
+- **Artifact versions** (with Camps and Artifacts only)
+  - Wherever Camps and Artifacts hides its artifacts. They join its list of artifacts once each (the Great Khopesh and the
+    Skull Crusher only with Reforged), so artifacts are no more common than before: there are just more kinds to find.
+
 Apart from these, they turn up nowhere else.
 
 ## Compatibility
@@ -212,6 +223,10 @@ weapons' inventory pictures and the Famed Spiked Bolas in hand. The Famed Heavy 
 in hand are still placeholder art.
 
 ## Changelog
+
+### 0.9.0
+- With the **Camps and Artifacts** mod installed, every weapon of this mod also has an **artifact** version, found where
+  that mod hides its artifacts: its stronger artifact roll, its artifact names, and blue stars in the icon's red glow.
 
 ### 0.8.0
 - Orc Berserkers can now be champions, as rarely as Orc Warriors and with the same bonuses and names (with Reforged, also

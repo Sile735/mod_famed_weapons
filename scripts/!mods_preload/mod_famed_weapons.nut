@@ -24,13 +24,14 @@
 //   by Necrosavant Lord champions (in place of the famed Crypt Cleaver Reforged gives them) and found in vampire covens
 // - Winged Flail, a new plain weapon with its famed version: its own file, famed_weapons/winged_flail.nut (a mod of its
 //   own up to Winged Flail 0.1.5)
+// - Artifact versions of all of these, only with the Camps and Artifacts mod: famed_weapons/artifacts.nut
 // Saves find these weapons by their script path, so the files under scripts/items must keep their names.
 // Needs only Modern Hooks; works with or without MSU, Modular Vanilla and Reforged.
 
 ::FamedWeapons <- {
 	ID = "mod_famed_weapons",
 	Name = "Famed Weapons",
-	Version = "0.8.0",
+	Version = "0.9.0",
 
 	HeavyJavelins = "weapons/named/named_heavy_javelin",
 	HeavyThrowingAxes = "weapons/named/named_heavy_throwing_axe",
@@ -512,3 +513,4 @@
 });
 
 ::include("famed_weapons/winged_flail.nut");
+::include("famed_weapons/artifacts.nut");
