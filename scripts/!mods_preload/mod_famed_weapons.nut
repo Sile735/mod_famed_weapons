@@ -31,7 +31,7 @@
 ::FamedWeapons <- {
 	ID = "mod_famed_weapons",
 	Name = "Famed Weapons",
-	Version = "0.9.0",
+	Version = "0.9.1",
 
 	HeavyJavelins = "weapons/named/named_heavy_javelin",
 	HeavyThrowingAxes = "weapons/named/named_heavy_throwing_axe",
@@ -453,9 +453,31 @@
 	// ------------------------------------------------------------ Overseer champions (famed Spiked Impaler)
 
 	// The game never makes an Overseer a champion (its spawn entry has Variant 0, and goblin_leader has no makeMiniboss
-	// of its own). Give the entry the other goblin champions' chance, unless another mod already set one.
-	if ("GoblinOverseer" in ::Const.World.Spawn.Troops && ::Const.World.Spawn.Troops.GoblinOverseer.Variant == 0)
-		::Const.World.Spawn.Troops.GoblinOverseer.Variant = ::FamedWeapons.OverseerChampionChance;
+	// of its own). Give the entry the other goblin champions' chance and names, unless another mod already set them.
+	if ("GoblinOverseer" in ::Const.World.Spawn.Troops)
+	{
+		local overseer = ::Const.World.Spawn.Troops.GoblinOverseer;
+		if (overseer.Variant == 0)
+			overseer.Variant = ::FamedWeapons.OverseerChampionChance;
+		if (!("NameList" in overseer))
+			overseer.NameList <- ::Const.Strings.GoblinNames;
+		if (!("TitleList" in overseer))
+			overseer.TitleList <- ::Const.Strings.GoblinTitles;
+	}
+
+	// Before 0.9.1 the entry had no names, so a champion Overseer showed up as an empty line in the list of enemies.
+	// Name the ones already waiting in a saved campaign.
+	::FamedWeapons.HooksMod.hook("scripts/entity/world/world_entity", function(q) {
+		q.onDeserialize = @(__original) function( _in )
+		{
+			__original(_in);
+			foreach (troop in this.m.Troops)
+			{
+				if (troop.Variant != 0 && troop.Name == "" && troop.Script == "scripts/entity/tactical/enemies/goblin_leader")
+					troop.Name = ::Const.World.Common.generateName(::Const.Strings.GoblinNames) + " " + ::Const.Strings.GoblinTitles[::Math.rand(0, ::Const.Strings.GoblinTitles.len() - 1)];
+			}
+		}
+	});
 
 	::FamedWeapons.HooksMod.hook("scripts/entity/tactical/enemies/goblin_leader", function(q) {
 		// Champion: the champion marker and perks, like the other goblin champions

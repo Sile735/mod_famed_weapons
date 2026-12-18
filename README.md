@@ -224,6 +224,10 @@ in hand are still placeholder art.
 
 ## Changelog
 
+### 0.9.1
+- Fixed: Overseer champions had no name, so they showed as an empty line in the list of enemies. Those already in your
+  campaign get a name when you load it.
+
 ### 0.9.0
 - With the **Camps and Artifacts** mod installed, every weapon of this mod also has an **artifact** version, found where
   that mod hides its artifacts: its stronger artifact roll, its artifact names, and blue stars in the icon's red glow.
