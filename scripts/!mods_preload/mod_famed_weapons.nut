@@ -31,7 +31,7 @@
 ::FamedWeapons <- {
 	ID = "mod_famed_weapons",
 	Name = "Famed Weapons",
-	Version = "0.9.1",
+	Version = "0.9.2",
 
 	HeavyJavelins = "weapons/named/named_heavy_javelin",
 	HeavyThrowingAxes = "weapons/named/named_heavy_throwing_axe",

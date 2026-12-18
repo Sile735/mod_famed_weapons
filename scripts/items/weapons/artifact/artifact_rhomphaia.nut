@@ -1,6 +1,6 @@
 // Artifact Rhomphaia: the artifact version of the Rhomphaia, found only with the Camps and Artifacts mod
 // (famed_weapons/artifacts.nut). Same numbers to start from, skills and looks as the famed version (named_rhomphaia.nut), but
-// with Camps and Artifacts' stronger roll and names, and blue stars in the icon's famed glow.
+// with Camps and Artifacts' stronger roll and names, and a dark blue glow in the icon.
 this.artifact_rhomphaia <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	m = {},
 	function create()

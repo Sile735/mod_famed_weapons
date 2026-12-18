@@ -1,6 +1,6 @@
 // Artifact Heavy Javelins: the artifact version of the Bundle of Heavy Javelins, found only with the Camps and Artifacts mod
 // (famed_weapons/artifacts.nut). Same numbers to start from, skills and looks as the famed version (named_heavy_javelin.nut), but
-// with Camps and Artifacts' stronger roll and names, and blue stars in the icon's famed glow.
+// with Camps and Artifacts' stronger roll and names, and a dark blue glow in the icon.
 this.artifact_heavy_javelin <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	m = {},
 	function isAmountShown()

@@ -51,6 +51,16 @@
 		}
 		_item.m.ItemType = _item.m.ItemType | ::Const.Items.ItemType.Artifact;
 		::new("scripts/items/weapons/artifact/artifact_weapon").randomizeValues.call(_item);
+	},
+
+	// The icons in gfx/ui/items/artifact/ glow blue. The Artifact Icons mod has a setting for another look: then the same
+	// icon is taken from that look's folder.
+	getIcon = function( _icon )
+	{
+		local own = "artifact/";
+		if (_icon == null || _icon.find(own) != 0 || !("ArtifactIcons" in ::getroottable()) || !("getFolder" in ::ArtifactIcons))
+			return _icon;
+		return ::ArtifactIcons.getFolder() + _icon.slice(own.len());
 	}
 };
 
@@ -60,4 +70,22 @@
 	::Const.Items.Artifacts.extend(::FamedWeapons.Artifacts.Scripts);
 	if (::Hooks.hasMod("mod_reforged"))
 		::Const.Items.Artifacts.extend(::FamedWeapons.Artifacts.ScriptsReforged);
+
+	local scripts = clone ::FamedWeapons.Artifacts.Scripts;
+	if (::Hooks.hasMod("mod_reforged"))
+		scripts.extend(::FamedWeapons.Artifacts.ScriptsReforged);
+	foreach (script in scripts)
+	{
+		::FamedWeapons.HooksMod.hook("scripts/items/" + script, function(q) {
+			q.getIcon = @(__original) function()
+			{
+				return ::FamedWeapons.Artifacts.getIcon(__original());
+			}
+
+			q.getIconLarge = @(__original) function()
+			{
+				return ::FamedWeapons.Artifacts.getIcon(__original());
+			}
+		});
+	}
 });

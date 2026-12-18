@@ -1,6 +1,6 @@
 // Artifact Heavy Throwing Axes: the artifact version of the Bundle of Heavy Throwing Axes, found only with the Camps and Artifacts mod
 // (famed_weapons/artifacts.nut). Same numbers to start from, skills and looks as the famed version (named_heavy_throwing_axe.nut), but
-// with Camps and Artifacts' stronger roll and names, and blue stars in the icon's famed glow.
+// with Camps and Artifacts' stronger roll and names, and a dark blue glow in the icon.
 this.artifact_heavy_throwing_axe <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	m = {},
 	function isAmountShown()

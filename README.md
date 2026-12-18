@@ -149,7 +149,8 @@ and blackened (gunmetal steel with brass fittings, the chain with riveted leathe
 With the **Camps and Artifacts** mod installed, every weapon above also has an **artifact** version, stronger than a famed
 one. It starts from the same numbers and has the same skills and looks, then gets that mod's own artifact roll: three
 improvements instead of two, each bigger, and thrown weapons always carry more ammunition. Its name comes from that mod's
-artifact names ("Durandal", "Vajra", "Mancarver", ...), and blue stars shine in the red famed glow of its icon.
+artifact names ("Durandal", "Vajra", "Mancarver", ...), and its icon glows dark blue
+instead of red. With the **Artifact Icons** mod (0.2.0 or later), its "Artifact look" setting applies here too.
 
 ## Where to find them
 
@@ -223,6 +224,10 @@ weapons' inventory pictures and the Famed Spiked Bolas in hand. The Famed Heavy 
 in hand are still placeholder art.
 
 ## Changelog
+
+### 0.9.2
+- Artifact weapons: a dark blue glow in the icon instead of blue stars. With the **Artifact Icons** mod they follow its
+  setting (blue glow or red rays).
 
 ### 0.9.1
 - Fixed: Overseer champions had no name, so they showed as an empty line in the list of enemies. Those already in your

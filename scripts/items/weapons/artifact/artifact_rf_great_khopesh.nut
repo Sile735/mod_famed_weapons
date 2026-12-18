@@ -1,6 +1,6 @@
 // Artifact Great Khopesh: the artifact version of the Great Khopesh, found only with the Camps and Artifacts mod
 // (famed_weapons/artifacts.nut). Same numbers to start from, skills and looks as the famed version (named_rf_great_khopesh.nut), but
-// with Camps and Artifacts' stronger roll and names, and blue stars in the icon's famed glow.
+// with Camps and Artifacts' stronger roll and names, and a dark blue glow in the icon.
 this.artifact_rf_great_khopesh <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	m = {},
 	function create()
