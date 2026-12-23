@@ -53,13 +53,15 @@
 		::new("scripts/items/weapons/artifact/artifact_weapon").randomizeValues.call(_item);
 	},
 
-	// The icons in gfx/ui/items/artifact/ glow blue. The Artifact Icons mod has a setting for another look: then the same
-	// icon is taken from that look's folder.
+	// The icons in gfx/ui/items/artifact/ glow blue, those in artifact_purple/ glow purple. Purple is shown, unless the
+	// Artifact Icons mod is installed: then its setting picks the look, and the same icon is taken from that look's folder.
 	getIcon = function( _icon )
 	{
 		local own = "artifact/";
-		if (_icon == null || _icon.find(own) != 0 || !("ArtifactIcons" in ::getroottable()) || !("getFolder" in ::ArtifactIcons))
+		if (_icon == null || _icon.find(own) != 0)
 			return _icon;
+		if (!("ArtifactIcons" in ::getroottable()) || !("getFolder" in ::ArtifactIcons))
+			return "artifact_purple/" + _icon.slice(own.len());
 		return ::ArtifactIcons.getFolder() + _icon.slice(own.len());
 	}
 };
