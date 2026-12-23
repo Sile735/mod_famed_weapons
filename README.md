@@ -225,6 +225,9 @@ in hand are still placeholder art.
 
 ## Changelog
 
+### 0.9.4
+- Artifact weapons: a warmer purple glow, as strong as the famed one, with a few small sparkling stars around the weapon.
+
 ### 0.9.3
 - Artifact weapons: a regal purple glow in the icon, the colour of the Alp necklace. It is the default; with the
   **Artifact Icons** mod (0.3.0) the blue glow and the red rays can still be picked in its setting.
